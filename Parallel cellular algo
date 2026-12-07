@@ -1,0 +1,49 @@
+
+import random
+
+# 1. Define fitness function
+def fitness(x):
+    return x * x
+
+# 2. Initialize parameters
+n = 9
+iterations = 20
+
+# 3. Initialize cells randomly
+cells = [random.uniform(-10, 10) for i in range(n)]
+
+# 4. Parallel Cellular Algorithm
+for it in range(iterations):
+
+    new_cells = cells.copy()
+
+    # 5. Update each cell using its neighbors
+    for i in range(n):
+
+        left = cells[(i - 1) % n]
+        right = cells[(i + 1) % n]
+
+        # Find the best neighbor
+        best_neighbor = min(
+            [cells[i], left, right],
+            key=fitness
+        )
+
+        # Update cell position
+        new_cells[i] = (cells[i] + best_neighbor) / 2
+
+    # Update all cells together
+    cells = new_cells
+
+    # Find best solution
+    best = min(cells, key=fitness)
+
+    print("Iteration:", it + 1,
+          "Best Solution:", round(best, 4),
+          "Fitness:", round(fitness(best), 6))
+
+# 6. Output best solution
+best = min(cells, key=fitness)
+
+print("\nBest Solution:", best)
+print("Minimum Value:", fitness(best))
