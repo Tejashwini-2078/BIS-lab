@@ -1,0 +1,67 @@
+
+import random
+
+# 1. Define fitness function
+def fitness(x):
+    return x * x
+
+# 2. Initialize parameters
+n = 5
+iterations = 20
+
+# 3. Initialize wolves randomly
+wolves = [random.uniform(-10, 10) for i in range(n)]
+
+# 4. Grey Wolf Optimizer
+for it in range(iterations):
+
+    # Evaluate fitness and find alpha, beta, delta
+    wolves.sort(key=fitness)
+
+    alpha = wolves[0]
+    beta = wolves[1]
+    delta = wolves[2]
+
+    a = 2 - (2 * it / iterations)
+
+    # 5. Update wolf positions
+    new_wolves = []
+
+    for x in wolves:
+        r1 = random.random()
+        r2 = random.random()
+        A1 = 2 * a * r1 - a
+        C1 = 2 * r2
+        D1 = abs(C1 * alpha - x)
+        X1 = alpha - A1 * D1
+
+        r1 = random.random()
+        r2 = random.random()
+        A2 = 2 * a * r1 - a
+        C2 = 2 * r2
+        D2 = abs(C2 * beta - x)
+        X2 = beta - A2 * D2
+
+        r1 = random.random()
+        r2 = random.random()
+        A3 = 2 * a * r1 - a
+        C3 = 2 * r2
+        D3 = abs(C3 * delta - x)
+        X3 = delta - A3 * D3
+
+        new_x = (X1 + X2 + X3) / 3
+        new_x = max(-10, min(10, new_x))
+
+        new_wolves.append(new_x)
+
+    wolves = new_wolves
+
+    print("Iteration:", it+1,
+          "Best Solution:", round(alpha, 4),
+          "Fitness:", round(fitness(alpha), 6))
+
+# 6. Output best solution
+best = min(wolves, key=fitness)
+
+print("\nBest Solution:", best)
+print("Minimum Value:", fitness(best))
